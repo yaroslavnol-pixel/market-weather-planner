@@ -11,8 +11,8 @@ services:
       - key: APP_ENV
         value: production
       - key: FRONTEND_ORIGINS
-        # Add the published frontend origin once Lovable assigns its URL.
-        value: https://id-preview--667683ea-0f30-4355-8816-f4a52a7980d7.lovable.app
+        # Comma-separated exact origins; keep both preview aliases and the published URL.
+        value: https://id-preview--667683ea-0f30-4355-8816-f4a52a7980d7.lovable.app,https://preview--market-weather-planner.lovable.app,https://market-weather-planner.lovable.app
       - key: DEMO_MODE
         value: "false"
       - key: MARKET_DATA_PROVIDER

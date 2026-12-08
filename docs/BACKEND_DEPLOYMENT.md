@@ -62,17 +62,23 @@ Set `VITE_API_BASE_URL` to the backend base URL **without** `/api/v1`, e.g. `htt
 ## Transfer verification (2026-12-08)
 The target keeps TanStack Start hosting and the original external Python engine. The Python service must be redeployed with the additive `/portfolio/compare`, `/portfolio/scenario`, and `/portfolio/tax-estimate` endpoints before these pages work in production.
 
-The preview's origin is already included in `render.yaml`. Add the final published origin to `FRONTEND_ORIGINS` after publication. No secrets are required for Yahoo Finance or NBU. The service remains a public computational API; production operators should apply rate limiting and capacity monitoring appropriate to its Monte Carlo workload.
+Both preview aliases and the primary frontend origin are included in `render.yaml`. No secrets are required for Yahoo Finance or NBU. The service remains a public computational API; production operators should apply rate limiting and capacity monitoring appropriate to its Monte Carlo workload.
 
 The confirmed public default is `https://investment-portfolio-backend-xr90.onrender.com`. `VITE_API_BASE_URL` can override it during deployment; the Data & Settings page can override it for the current browser session. No local verification service is bundled into the frontend.
 
 ### Live deployment check (2026-12-08)
 
 Health and OpenAPI respond successfully, but production integration is **blocked**:
-- The response to this app's preview origin has no `Access-Control-Allow-Origin` header. In Render → service → Environment, set `FRONTEND_ORIGINS` to include `https://id-preview--667683ea-0f30-4355-8816-f4a52a7980d7.lovable.app`, preserving other legitimate origins. Add the published origin before cutover.
-- `/api/v1/portfolio/compare`, `/scenario`, and `/tax-estimate` are absent from the live OpenAPI document. Deploy the updated `backend/` code from this project to the existing Render service.
-- `/api/v1/system/status` reports `demo_mode: true`; set `DEMO_MODE=false` for production.
+- A live request with `Origin: https://preview--market-weather-planner.lovable.app` returned health without `Access-Control-Allow-Origin`; the comparison `OPTIONS` preflight returned HTTP 400 without that header. The deployed `FRONTEND_ORIGINS` value does not include this exact origin. This is a deployment allowlist issue, not a missing route-level `OPTIONS` implementation: FastAPI's global `CORSMiddleware` handles preflight before routing and wraps handled errors; the centralized unhandled-exception handler now applies the same exact-origin rule to 500 responses.
+- In Render → the existing backend service → Environment, set this exact comma-separated value (no trailing slashes, no wildcard, no `/docs` or API path):
+  ```text
+  FRONTEND_ORIGINS=https://id-preview--667683ea-0f30-4355-8816-f4a52a7980d7.lovable.app,https://preview--market-weather-planner.lovable.app,https://market-weather-planner.lovable.app
+  ```
+  This preserves the preview origin recorded in the repository and adds the reported preview alias plus primary frontend origin. If the Render dashboard contains additional legitimate origins not recorded here, append them to the same comma-separated value rather than deleting them. `allow_credentials` remains false.
+- Saving an environment variable in Render requires a new deploy/restart before the running process reads it. Use **Manual Deploy → Deploy latest commit** after saving so the updated backend code and environment take effect together. Editing this repository or `render.yaml` alone does not mutate an existing service's dashboard environment.
+- `/api/v1/portfolio/compare`, `/scenario`, and `/tax-estimate` were absent from the earlier live OpenAPI document. Deploy the updated `backend/` code from this project to the existing Render service.
+- `/api/v1/system/status` previously reported `demo_mode: true`; set `DEMO_MODE=false` for production.
 
-After saving the environment and deploying, repeat browser backtesting, comparison, shocks, Monte Carlo, and tax verification. A successful `/docs` or health check alone does not verify browser access or analytical functionality.
+After deployment, verify `GET /api/v1/health` with the preview `Origin` returns `Access-Control-Allow-Origin: https://preview--market-weather-planner.lovable.app`, and the comparison preflight returns HTTP 200 with `Access-Control-Allow-Methods` containing POST and `Access-Control-Allow-Headers` containing Content-Type and X-Request-ID. Then repeat browser backtesting, comparison, shocks, Monte Carlo, and tax verification. A successful `/docs` or health check alone does not verify browser access or analytical functionality.
 
 Original `requirements.lock` is preserved. Tests used Python 3.13 and the versions listed in `requirements.verified.txt`; exact source-lock installation and the production Docker image were not independently verified.

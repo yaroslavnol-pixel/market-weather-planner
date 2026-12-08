@@ -96,5 +96,13 @@ def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def _unhandled(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("Unhandled error", exc_info=exc)
+        # ServerErrorMiddleware creates this response outside CORSMiddleware, so
+        # mirror its exact-origin decision for browser-readable 500 envelopes.
+        response = _respond(request, 500, "internal_error", "Internal server error")
+        origin = request.headers.get("origin")
+        if origin in request.app.state.settings.frontend_origins:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Expose-Headers"] = "X-Request-ID"
+            response.headers["Vary"] = "Origin"
         # Never leak internals to the client.
-        return _respond(request, 500, "internal_error", "Internal server error")
+        return response
