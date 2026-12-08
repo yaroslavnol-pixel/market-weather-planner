@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the separately deployed Python FastAPI service authoritative for financial calculations and market retrieval; the Lovable runtime cannot execute this Python engine.
+- Preserve target TanStack versions and bootstrap when importing source so hosting remains compatible.
+- Render historical portfolio summaries only from validated backend responses; synthetic archive fixtures remain isolated from production views.
+- Use semantic financial tokens and shared controls for all analytical views to maintain consistent states and formatting.
+- Compare strategies through the backend snapshot endpoint with a common asset union and frozen clock to prevent mismatched source observations.
+- Keep the realized-disposal tax estimate separate from mark-to-market historical and simulated results; its legal-year scope and limitations must remain explicit.
+- Apply hypothetical asset and FX shocks in the Python service to verified post-close holdings, never in browser financial logic.
+- Exclude Python bytecode, market cache and local environments from source control because they are disposable runtime output.

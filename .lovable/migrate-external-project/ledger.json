@@ -1,0 +1,129 @@
+[
+  {
+    "capability": "code",
+    "source": "archive",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Local Python API, real Yahoo/NBU paths, regression suites; production remains under cutover"
+  },
+  {
+    "capability": "schema",
+    "source": "no database call sites detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "no database exports or persistence detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "no auth implementation detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "authorization",
+    "source": "public analytical API",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Local Python API, real Yahoo/NBU paths, regression suites; production remains under cutover"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "no application uploads detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "Yahoo Finance and NBU",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Local Python API, real Yahoo/NBU paths, regression suites; production remains under cutover"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "FastAPI /api/v1",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Local Python API, real Yahoo/NBU paths, regression suites; production remains under cutover"
+  },
+  {
+    "capability": "callbacks",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "public APIs, no required credentials",
+    "outcome": "not applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "no deployed backend URL established",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Supply deployed Python service URL"
+  },
+  {
+    "capability": "verification",
+    "source": "existing Python and frontend tests",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Local Python API, real Yahoo/NBU paths, regression suites; production remains under cutover"
+  },
+  {
+    "capability": "strategy comparison",
+    "source": "new analytical development",
+    "outcome": "implemented",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Shared snapshot tests and real browser comparison"
+  },
+  {
+    "capability": "hypothetical shocks",
+    "source": "new analytical development",
+    "outcome": "implemented",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "Backend math tests and real baseline browser check"
+  },
+  {
+    "capability": "preliminary tax estimate",
+    "source": "new analytical development",
+    "outcome": "implemented",
+    "status": "verified",
+    "next_action": "",
+    "verification_scope": "2025 securities-only realized-profit model, unit/API/browser checks; not complete legal accounting"
+  }
+]
