@@ -6,4 +6,5 @@
 - [x] Add transparent backend hypothetical shock analysis.
 - [x] Research tax rules and document preliminary model limits.
 - [x] Verify desktop/mobile flows and document actual implementation status.
-- [ ] Verify production connectivity — waiting for existing deployed Python service URL.
+- [x] Configure the confirmed deployed Python service address and inspect its live API.
+- [ ] Verify production connectivity — Render must permit the app origin and deploy the updated Python code (comparison, shocks, tax); production currently reports DEMO_MODE=true.

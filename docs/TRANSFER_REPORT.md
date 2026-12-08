@@ -4,7 +4,7 @@
 
 **Ready:** Preserved financial engine, redesigned Ukrainian analytical workspace, real-data historical backtesting, shared-snapshot strategy comparison, Monte Carlo, hypothetical shocks, and a limited 2025 realized-profit tax estimate are implemented and locally verified.
 
-**Still needed:** The existing deployed Python service address, redeployment of the updated service, permitted preview/published origins, persistent frontend connection configuration, and production verification. This is not a complete production migration.
+**Still needed:** Redeployment of the updated service, permitted preview/published origins, `DEMO_MODE=false`, and production verification. The confirmed service address is now the frontend default. This is not a complete production migration.
 
 ## 1. What was found in the archive
 
@@ -121,11 +121,11 @@ Controlled check: 120,000 UAH proceeds minus 100,000 UAH cost → 20,000 UAH pro
 
 **Local integration: successful and verified.** The running app connected through its settings form to the locally running Python service and exercised backtesting, comparison, tax estimation, shocks and Monte Carlo end to end.
 
-**Published integration: not configured or verified.** No deployed service URL was established from the supplied source. The local service address is deliberately not embedded in frontend configuration and will not work as a public service after publishing. The updated Python service must be deployed and its HTTPS address supplied; preview and final published origins must be allowed by its configuration. The current frontend correctly opens with unavailable metrics until a real service is connected.
+**Published integration: configured, but blocked.** The owner confirmed `https://investment-portfolio-backend-xr90.onrender.com`, now the frontend's public default (deployment and session overrides remain available). Live health and OpenAPI checks succeeded. Browser testing reproduced blocked cross-origin access, and the response to the preview origin lacked `Access-Control-Allow-Origin`. The live API is missing comparison, scenario and tax-estimate endpoints; system status reports `demo_mode: true`. See `BACKEND_DEPLOYMENT.md` for the exact Render changes. Thirteen targeted frontend tests passed after configuring the address; the preview compilation signal was `build OK`. Analytical production flows remain unverified until those external changes are made.
 
 ## 10. Remaining work and concrete next actions
 
-1. **Production connection — pending external address/deployment.** Supply the existing service's HTTPS address, or deploy the included service on Render/Railway; redeploy updated code, configure allowed origins, then verify the same flows from the public frontend.
+1. **Production connection — pending Render changes.** Deploy the updated Python code to the existing service, allow preview/published origins in `FRONTEND_ORIGINS`, set `DEMO_MODE=false`, then verify the same flows from the public frontend.
 2. **Complete tax accounting and after-tax strategy comparison — partial.** Broker transaction import, historical operation FX, lot/cost matching, all relevant legal-year rules, exemptions, dividends/crypto and credits require further implementation and legal review; none are represented as complete.
 3. **Forecast continuation — not implemented.** Existing Monte Carlo starts a new target-weight investment rather than historical ending holdings; this is explicit and preserved.
 4. **Extended scenario analysis — partial.** Instant asset/FX shocks work; hypothetical allocation changes, volatility shocks and historical crisis replay are not implemented.

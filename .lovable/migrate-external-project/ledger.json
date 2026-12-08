@@ -89,10 +89,11 @@
   },
   {
     "capability": "cutover",
-    "source": "no deployed backend URL established",
+    "source": "https://investment-portfolio-backend-xr90.onrender.com",
     "outcome": "preserve",
     "status": "blocked",
-    "next_action": "Supply deployed Python service URL"
+    "next_action": "Render: permit the preview and published origins in FRONTEND_ORIGINS, set DEMO_MODE=false, and deploy the updated backend with comparison, scenario and tax-estimate endpoints; repeat live browser verification",
+    "verification_scope": "Live health and OpenAPI succeeded; preview-origin response lacks Access-Control-Allow-Origin; three additive endpoints absent; system status reports demo_mode=true. Frontend public default configured."
   },
   {
     "capability": "verification",

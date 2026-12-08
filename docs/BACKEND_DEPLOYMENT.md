@@ -64,6 +64,15 @@ The target keeps TanStack Start hosting and the original external Python engine.
 
 The preview's origin is already included in `render.yaml`. Add the final published origin to `FRONTEND_ORIGINS` after publication. No secrets are required for Yahoo Finance or NBU. The service remains a public computational API; production operators should apply rate limiting and capacity monitoring appropriate to its Monte Carlo workload.
 
-The Data & Settings page can connect to an HTTPS service for the current browser session. For persistent configuration, set the public `VITE_API_BASE_URL` during deployment; the local verification service is not a production URL and is not bundled into the frontend.
+The confirmed public default is `https://investment-portfolio-backend-xr90.onrender.com`. `VITE_API_BASE_URL` can override it during deployment; the Data & Settings page can override it for the current browser session. No local verification service is bundled into the frontend.
+
+### Live deployment check (2026-12-08)
+
+Health and OpenAPI respond successfully, but production integration is **blocked**:
+- The response to this app's preview origin has no `Access-Control-Allow-Origin` header. In Render → service → Environment, set `FRONTEND_ORIGINS` to include `https://id-preview--667683ea-0f30-4355-8816-f4a52a7980d7.lovable.app`, preserving other legitimate origins. Add the published origin before cutover.
+- `/api/v1/portfolio/compare`, `/scenario`, and `/tax-estimate` are absent from the live OpenAPI document. Deploy the updated `backend/` code from this project to the existing Render service.
+- `/api/v1/system/status` reports `demo_mode: true`; set `DEMO_MODE=false` for production.
+
+After saving the environment and deploying, repeat browser backtesting, comparison, shocks, Monte Carlo, and tax verification. A successful `/docs` or health check alone does not verify browser access or analytical functionality.
 
 Original `requirements.lock` is preserved. Tests used Python 3.13 and the versions listed in `requirements.verified.txt`; exact source-lock installation and the production Docker image were not independently verified.
